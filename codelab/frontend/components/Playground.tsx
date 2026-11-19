@@ -53,11 +53,13 @@ export default function Playground({
   exerciseId,
   starterCode,
   nextExerciseId,
+  prevExerciseId,
   topicSlug,
 }: {
   exerciseId: number;
   starterCode: string;
   nextExerciseId?: number | null;
+  prevExerciseId?: number | null;
   topicSlug?: string;
 }) {
   const draftKey = `draft_exercise_${exerciseId}`;
@@ -66,6 +68,7 @@ export default function Playground({
   const [code, setCode] = useState(starterCode);
   const [isLoaded, setIsLoaded] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
 
   // Tab navigation state: 'tests' (official evaluation), 'custom' (sandbox), or 'history' (submission versions)
   const [activeTab, setActiveTab] = useState<"tests" | "custom" | "history">("tests");
@@ -96,6 +99,27 @@ export default function Playground({
       await navigator.clipboard.writeText(code);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback or ignore
+    }
+  }
+
+  function handleDownloadCode() {
+    try {
+      const filename = topicSlug
+        ? `${topicSlug}_challenge_${exerciseId}.py`
+        : `challenge_${exerciseId}.py`;
+      const blob = new Blob([code], { type: "text/x-python;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      setDownloaded(true);
+      setTimeout(() => setDownloaded(false), 2000);
     } catch {
       // Fallback or ignore
     }
@@ -239,7 +263,7 @@ export default function Playground({
             <span className="h-2.5 w-2.5 rounded-full bg-ok/70" />
             <span className="ml-2 text-ink/70">solution.py</span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <span>Python 3.11</span>
             <button
               type="button"
@@ -248,6 +272,14 @@ export default function Playground({
               title="Copy code to clipboard"
             >
               {copied ? "✓ Copied" : "Copy"}
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadCode}
+              className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] text-muted hover:text-ink hover:bg-surface/80 transition-colors"
+              title="Download Python solution (.py)"
+            >
+              {downloaded ? "✓ Downloaded" : "Download (.py)"}
             </button>
           </div>
         </div>

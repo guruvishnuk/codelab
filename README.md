@@ -42,6 +42,8 @@
 - 🤖 **Socratic AI Mentor**: 3-stage progressive hint system (Concept $\rightarrow$ Logic $\rightarrow$ Code Skeleton) guiding learners toward solutions without spoiling answers.
 - 🧪 **Automated Test Evaluation**: User code executes securely against structured test cases (inputs and expected outputs) with timeout protection and test badges.
 - 📜 **Submission History & Versioning**: Complete chronological log of previous attempts with one-click code restoration and live Git-style line diffing.
+- 🔄 **Bidirectional Challenge Navigation**: Seamless previous and next challenge sequencing across topic tracks with quick-jump breadcrumb shortcuts and contextual bottom navigation.
+- 💾 **Local Python Solution Export**: Instant one-click download of python code solutions (`.py`) directly from the playground toolbar alongside clipboard copying.
 - 🔒 **Viewport-Locked Cyberpunk Auth**: Custom OAuth 2.0 sign-in page matching the 3D dark theme for **Google** and **GitHub** with zero-scroll responsive mobile design.
 - 📧 **Automated Welcome Emails**: Instant branded HTML + plain-text "Welcome to CodeLab" email sent via SMTP (with zero-config console preview fallback) when a learner signs in.
 - 🛡️ **Zero-Downtime Fallback Resilience**: Built-in curriculum and profile fallback caching that guarantees instant rendering even during server cold starts.
@@ -136,7 +138,7 @@ flowchart TD
 | `GET` | `/api/health` | Service operational health status check | No |
 | `GET` | `/api/topics` | List all curriculum topics ordered by progression | No |
 | `GET` | `/api/topics/{slug}` | Detailed notes and exercise checklist for a topic | Optional |
-| `GET` | `/api/exercises/{id}` | Exercise prompt, starter code, and next exercise reference | No |
+| `GET` | `/api/exercises/{id}` | Exercise prompt, starter code, and bidirectional next/prev exercise references | No |
 | `POST` | `/api/exercises/{id}/run` | Execute Python code against test cases in sandbox | Optional |
 | `POST` | `/api/exercises/run-custom` | Execute Python code with custom stdin in sandbox | No |
 | `GET` | `/api/exercises/{id}/submissions` | Retrieve past submission history and evaluation status | Optional |

@@ -45,6 +45,7 @@ export type ExerciseDetail = ExerciseSummary & {
   starter_code: string;
   topic_slug: string;
   next_exercise_id: number | null;
+  prev_exercise_id: number | null;
 };
 
 export type TestResult = {

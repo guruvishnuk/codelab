@@ -15,6 +15,7 @@ class ExerciseDetail(ExerciseSummary):
     starter_code: str = Field(..., description="Initial Python code template")
     topic_slug: str = Field(..., description="Parent topic slug")
     next_exercise_id: int | None = Field(None, description="Next exercise ID in current topic sequence")
+    prev_exercise_id: int | None = Field(None, description="Previous exercise ID in current topic sequence")
 
 
 class TopicSummary(BaseModel):

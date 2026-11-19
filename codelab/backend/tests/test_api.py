@@ -92,16 +92,27 @@ def test_dictionaries_and_sets_topic_detail(client):
     assert "Student Grade Lookup" in titles
 
 def test_exercise_detail_and_chaining(client):
-    # Fetch functions topic to get first exercise id
+    # Fetch functions topic to get exercise list
     topic_res = client.get("/api/topics/functions-and-scope")
-    ex1_id = topic_res.json()["exercises"][0]["id"]
+    exercises = topic_res.json()["exercises"]
+    assert len(exercises) >= 2
+    ex1_id = exercises[0]["id"]
+    ex2_id = exercises[1]["id"]
     
-    res = client.get(f"/api/exercises/{ex1_id}")
-    assert res.status_code == 200
-    data = res.json()
-    assert data["title"] == "Celsius to Fahrenheit"
-    assert data["topic_slug"] == "functions-and-scope"
-    assert data["next_exercise_id"] is not None
+    # First exercise in topic has next_exercise_id pointing to ex2 and no prev_exercise_id
+    res1 = client.get(f"/api/exercises/{ex1_id}")
+    assert res1.status_code == 200
+    data1 = res1.json()
+    assert data1["title"] == "Celsius to Fahrenheit"
+    assert data1["topic_slug"] == "functions-and-scope"
+    assert data1["next_exercise_id"] == ex2_id
+    assert data1["prev_exercise_id"] is None
+
+    # Second exercise has prev_exercise_id pointing to ex1
+    res2 = client.get(f"/api/exercises/{ex2_id}")
+    assert res2.status_code == 200
+    data2 = res2.json()
+    assert data2["prev_exercise_id"] == ex1_id
 
 def test_search_curriculum(client):
     res = client.get("/api/search?q=tuples")

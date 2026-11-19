@@ -55,6 +55,7 @@ def get_exercise(exercise_id: int, db: Session = Depends(get_db)):
         starter_code=ex.starter_code,
         topic_slug=ex.topic.slug,
         next_exercise_id=_next_exercise_id(db, ex),
+        prev_exercise_id=_prev_exercise_id(db, ex),
     )
 
 
@@ -67,6 +68,17 @@ def _next_exercise_id(db: Session, current: Exercise) -> int | None:
         .first()
     )
     return next_ex.id if next_ex else None
+
+
+def _prev_exercise_id(db: Session, current: Exercise) -> int | None:
+    """Return the id of the previous exercise in the same topic, or None if first."""
+    prev_ex = (
+        db.query(Exercise)
+        .filter(Exercise.topic_id == current.topic_id, Exercise.position < current.position)
+        .order_by(Exercise.position.desc())
+        .first()
+    )
+    return prev_ex.id if prev_ex else None
 
 
 @router.post(

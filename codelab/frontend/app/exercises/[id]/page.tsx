@@ -15,19 +15,42 @@ export default async function ExercisePage({ params }: { params: { id: string } 
   return (
     <div className="max-w-6xl space-y-6">
       {/* Top Breadcrumb Navigation */}
-      <nav className="flex items-center gap-2 text-xs font-mono text-muted">
-        <Link href="/" className="hover:text-brand transition-colors">
-          Tracks
-        </Link>
-        <span className="text-line">/</span>
-        <Link
-          href={`/topics/${ex.topic_slug}`}
-          className="hover:text-brand transition-colors capitalize text-muted"
-        >
-          {ex.topic_slug.replace(/-/g, " ")}
-        </Link>
-        <span className="text-line">/</span>
-        <span className="text-ink font-semibold">Challenge #{ex.id}</span>
+      <nav className="flex items-center justify-between text-xs font-mono text-muted">
+        <div className="flex items-center gap-2">
+          <Link href="/" className="hover:text-brand transition-colors">
+            Tracks
+          </Link>
+          <span className="text-line">/</span>
+          <Link
+            href={`/topics/${ex.topic_slug}`}
+            className="hover:text-brand transition-colors capitalize text-muted"
+          >
+            {ex.topic_slug.replace(/-/g, " ")}
+          </Link>
+          <span className="text-line">/</span>
+          <span className="text-ink font-semibold">Challenge #{ex.id}</span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {ex.prev_exercise_id && (
+            <Link
+              href={`/exercises/${ex.prev_exercise_id}`}
+              title="Previous Challenge"
+              className="px-2.5 py-1 rounded-lg border border-line bg-surface/60 text-muted hover:text-ink hover:border-brand/40 transition-colors shadow-xs"
+            >
+              ← Prev
+            </Link>
+          )}
+          {ex.next_exercise_id && (
+            <Link
+              href={`/exercises/${ex.next_exercise_id}`}
+              title="Next Challenge"
+              className="px-2.5 py-1 rounded-lg border border-line bg-surface/60 text-muted hover:text-ink hover:border-brand/40 transition-colors shadow-xs"
+            >
+              Next →
+            </Link>
+          )}
+        </div>
       </nav>
 
       {/* Challenge Title & Meta */}
@@ -72,19 +95,40 @@ export default async function ExercisePage({ params }: { params: { id: string } 
             exerciseId={ex.id}
             starterCode={ex.starter_code}
             nextExerciseId={ex.next_exercise_id}
+            prevExerciseId={ex.prev_exercise_id}
             topicSlug={ex.topic_slug}
           />
         </div>
       </div>
 
       {/* Bottom Navigation Links */}
-      <div className="pt-4 flex items-center justify-between border-t border-line/60">
-        <Link
-          href={`/topics/${ex.topic_slug}`}
-          className="btn-cyber btn-cyber-secondary text-xs"
-        >
-          ← Back to Topic Notes
-        </Link>
+      <div className="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line/60">
+        <div className="flex items-center gap-2">
+          {ex.prev_exercise_id ? (
+            <Link
+              href={`/exercises/${ex.prev_exercise_id}`}
+              className="btn-cyber btn-cyber-secondary text-xs"
+            >
+              ← Previous Challenge
+            </Link>
+          ) : (
+            <Link
+              href={`/topics/${ex.topic_slug}`}
+              className="btn-cyber btn-cyber-secondary text-xs"
+            >
+              ← Back to Topic Notes
+            </Link>
+          )}
+
+          {ex.prev_exercise_id && (
+            <Link
+              href={`/topics/${ex.topic_slug}`}
+              className="text-xs text-muted hover:text-ink transition-colors px-2.5 py-1.5 rounded-lg border border-transparent hover:border-line hover:bg-surface/50 font-mono"
+            >
+              Topic Notes
+            </Link>
+          )}
+        </div>
 
         {ex.next_exercise_id && (
           <Link
