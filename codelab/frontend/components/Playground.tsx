@@ -69,6 +69,8 @@ export default function Playground({
   const [isLoaded, setIsLoaded] = useState(false);
   const [copied, setCopied] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
+  const [fontSize, setFontSize] = useState(14);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   // Tab navigation state: 'tests' (official evaluation), 'custom' (sandbox), or 'history' (submission versions)
   const [activeTab, setActiveTab] = useState<"tests" | "custom" | "history">("tests");
@@ -125,14 +127,29 @@ export default function Playground({
     }
   }
 
-  // Restore saved draft from localStorage on initial mount
+  // Restore saved draft and editor preferences from localStorage on initial mount
   useEffect(() => {
     const savedDraft = localStorage.getItem(draftKey);
     if (savedDraft !== null) {
       setCode(savedDraft);
     }
+    const savedFontSize = localStorage.getItem("codelab_editor_font_size");
+    if (savedFontSize) {
+      const parsed = Number(savedFontSize);
+      if (parsed >= 12 && parsed <= 22) {
+        setFontSize(parsed);
+      }
+    }
     setIsLoaded(true);
   }, [draftKey]);
+
+  function updateFontSize(delta: number) {
+    setFontSize((prev) => {
+      const next = Math.min(22, Math.max(12, prev + delta));
+      localStorage.setItem("codelab_editor_font_size", String(next));
+      return next;
+    });
+  }
 
   function handleCodeChange(value: string) {
     setCode(value);
@@ -264,7 +281,38 @@ export default function Playground({
             <span className="ml-2 text-ink/70">solution.py</span>
           </div>
           <div className="flex items-center gap-2">
-            <span>Python 3.11</span>
+            <span className="hidden sm:inline">Python 3.11</span>
+            <div className="flex items-center rounded border border-line/60 bg-surface/40 px-1">
+              <button
+                type="button"
+                onClick={() => updateFontSize(-1)}
+                disabled={fontSize <= 12}
+                className="px-1.5 py-0.5 text-[11px] text-muted hover:text-ink disabled:opacity-40 transition-colors"
+                title="Decrease editor font size"
+                aria-label="Decrease editor font size"
+              >
+                A-
+              </button>
+              <span className="px-1 text-[10px] text-muted/80">{fontSize}px</span>
+              <button
+                type="button"
+                onClick={() => updateFontSize(1)}
+                disabled={fontSize >= 22}
+                className="px-1.5 py-0.5 text-[11px] text-muted hover:text-ink disabled:opacity-40 transition-colors"
+                title="Increase editor font size"
+                aria-label="Increase editor font size"
+              >
+                A+
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsExpanded((prev) => !prev)}
+              className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] text-muted hover:text-ink hover:bg-surface/80 transition-colors"
+              title={isExpanded ? "Collapse editor height" : "Expand editor height"}
+            >
+              {isExpanded ? "Collapse" : "Expand"}
+            </button>
             <button
               type="button"
               onClick={handleCopyCode}
@@ -289,11 +337,12 @@ export default function Playground({
         ) : (
           <CodeMirror
             value={code}
-            height="320px"
+            height={isExpanded ? "540px" : "320px"}
             theme="dark"
             extensions={[python()]}
             onChange={handleCodeChange}
-            className="text-sm font-mono"
+            style={{ fontSize: `${fontSize}px` }}
+            className="font-mono"
           />
         )}
       </div>
