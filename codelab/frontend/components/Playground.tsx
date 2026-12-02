@@ -71,6 +71,7 @@ export default function Playground({
   const [downloaded, setDownloaded] = useState(false);
   const [fontSize, setFontSize] = useState(14);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [showShortcuts, setShowShortcuts] = useState(false);
 
   // Tab navigation state: 'tests' (official evaluation), 'custom' (sandbox), or 'history' (submission versions)
   const [activeTab, setActiveTab] = useState<"tests" | "custom" | "history">("tests");
@@ -126,6 +127,17 @@ export default function Playground({
       // Fallback or ignore
     }
   }
+
+  useEffect(() => {
+    if (!showShortcuts) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setShowShortcuts(false);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showShortcuts]);
 
   // Restore saved draft and editor preferences from localStorage on initial mount
   useEffect(() => {
@@ -409,13 +421,24 @@ export default function Playground({
           </button>
         </div>
 
-        {/* Global Shortcut hint */}
-        <span
-          title="Keyboard shortcut: Ctrl+Enter (Cmd+Enter on Mac)"
-          className="hidden sm:inline-flex items-center rounded-lg border border-line bg-surface/80 px-2 py-1 font-mono text-[11px] text-muted shadow-xs"
-        >
-          Ctrl+↵
-        </span>
+        {/* Global Shortcut hint & Shortcuts Modal trigger */}
+        <div className="hidden sm:flex items-center gap-1.5">
+          <span
+            title="Keyboard shortcut: Ctrl+Enter (Cmd+Enter on Mac)"
+            className="inline-flex items-center rounded-lg border border-line bg-surface/80 px-2 py-1 font-mono text-[11px] text-muted shadow-xs"
+          >
+            Ctrl+↵
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowShortcuts(true)}
+            title="View keyboard shortcuts"
+            aria-label="View keyboard shortcuts"
+            className="inline-flex items-center justify-center rounded-lg border border-line bg-surface/80 px-2 py-1 font-mono text-[11px] text-muted hover:text-ink hover:border-brand/50 transition-colors shadow-xs"
+          >
+            ?
+          </button>
+        </div>
       </div>
 
       {/* Tab 1: Official Test Cases Mode */}
@@ -848,6 +871,63 @@ export default function Playground({
               })}
             </div>
           )}
+        </div>
+      )}
+
+      {/* Keyboard Shortcuts Modal */}
+      {showShortcuts && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="shortcuts-modal-title"
+          onClick={() => setShowShortcuts(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl border border-line bg-surface p-5 shadow-xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-line/60 pb-3">
+              <h3 id="shortcuts-modal-title" className="text-sm font-bold font-display text-ink">
+                ⌨️ Playground Shortcuts & Controls
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowShortcuts(false)}
+                className="rounded-lg px-2 py-1 text-xs font-mono text-muted hover:text-ink hover:bg-surface-elevated transition-colors"
+                aria-label="Close shortcuts modal"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-2.5 text-xs">
+              <div className="flex items-center justify-between py-1">
+                <span className="text-muted">Run Official Tests / Custom Input</span>
+                <kbd className="rounded border border-line bg-surface-elevated px-2 py-0.5 font-mono text-[11px] text-brand">
+                  Ctrl + Enter
+                </kbd>
+              </div>
+              <div className="flex items-center justify-between py-1">
+                <span className="text-muted">Adjust Editor Font Size</span>
+                <span className="font-mono text-[11px] text-ink">A- / A+ (12px–22px)</span>
+              </div>
+              <div className="flex items-center justify-between py-1">
+                <span className="text-muted">Toggle Editor Height</span>
+                <span className="font-mono text-[11px] text-ink">Expand / Collapse</span>
+              </div>
+              <div className="flex items-center justify-between py-1">
+                <span className="text-muted">Export Solution</span>
+                <span className="font-mono text-[11px] text-ink">Copy / Download (.py)</span>
+              </div>
+              <div className="flex items-center justify-between py-1">
+                <span className="text-muted">Close Modal</span>
+                <kbd className="rounded border border-line bg-surface-elevated px-2 py-0.5 font-mono text-[11px] text-muted">
+                  Esc
+                </kbd>
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </section>
