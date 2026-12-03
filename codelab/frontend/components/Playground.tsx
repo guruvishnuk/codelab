@@ -569,6 +569,30 @@ export default function Playground({
                         <dd className="whitespace-pre-wrap text-bad">
                           {r.actual || "(nothing printed)"}
                         </dd>
+                        {!r.error && r.actual && (
+                          <>
+                            <dt className="text-muted">Diff</dt>
+                            <dd className="space-y-0.5 rounded-lg border border-line/50 bg-[#060412] p-2">
+                              {getLineDiff(r.expected.trim(), r.actual.trim()).map((d, idx) => (
+                                <div
+                                  key={idx}
+                                  className={`flex items-start px-1.5 py-0.5 rounded ${
+                                    d.type === "added"
+                                      ? "bg-bad/15 text-bad"
+                                      : d.type === "removed"
+                                      ? "bg-ok/15 text-ok"
+                                      : "text-ink/70"
+                                  }`}
+                                >
+                                  <span className="w-4 select-none font-bold">
+                                    {d.type === "added" ? "+" : d.type === "removed" ? "-" : " "}
+                                  </span>
+                                  <span className="whitespace-pre-wrap flex-1">{d.line || " "}</span>
+                                </div>
+                              ))}
+                            </dd>
+                          </>
+                        )}
                         {r.error && (
                           <>
                             <dt className="text-muted">Error</dt>
