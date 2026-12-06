@@ -181,13 +181,14 @@ def get_dashboard(
 )
 def trigger_welcome_email(
     background_tasks: BackgroundTasks,
+    force: bool = False,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
     """Queue a welcome email for the logged-in user without blocking the login flow."""
     send_every_login = os.getenv("WELCOME_EMAIL_ON_EVERY_LOGIN", "false").strip().lower() == "true"
 
-    if current_user.welcome_email_sent and not send_every_login:
+    if current_user.welcome_email_sent and not send_every_login and not force:
         return WelcomeEmailResponse(
             sent=False,
             already_sent=True,

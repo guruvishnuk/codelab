@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { getDashboard, DashboardResponse } from "@/lib/api";
+import ResendWelcomeButton from "@/components/ResendWelcomeButton";
 
 const FALLBACK_DASHBOARD: DashboardResponse = {
   stats: {
@@ -120,6 +121,10 @@ export default async function ProfilePage() {
             <h1 className="text-2xl sm:text-3xl font-bold font-display text-ink">{session.user.name}</h1>
             <p className="text-muted text-sm font-mono">{session.user.email}</p>
           </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <ResendWelcomeButton />
         </div>
 
         {/* Level, XP & Streak Pill Highlights */}
