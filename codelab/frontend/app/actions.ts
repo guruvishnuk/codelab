@@ -75,3 +75,43 @@ export async function createExerciseAction(topicId: number, data: any) {
   }
   return res.json();
 }
+
+export async function resendWelcomeEmailAction() {
+  const cookieStore = cookies();
+  const token =
+    cookieStore.get("authjs.session-token")?.value ||
+    cookieStore.get("__Secure-authjs.session-token")?.value;
+
+  if (!token) {
+    return {
+      sent: false,
+      mode: "error",
+      message: "Please sign in to resend your welcome email.",
+    };
+  }
+
+  const BASE = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
+  try {
+    const res = await fetch(`${BASE}/api/users/me/welcome?force=true`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    if (!res.ok) {
+      return {
+        sent: false,
+        mode: "error",
+        message: `Server returned status ${res.status}`,
+      };
+    }
+    return await res.json();
+  } catch (err: any) {
+    return {
+      sent: false,
+      mode: "error",
+      message: err?.message || "Failed to reach backend.",
+    };
+  }
+}

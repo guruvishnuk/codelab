@@ -264,6 +264,14 @@ def test_welcome_email_sent_once_and_skipped_on_repeat(client, monkeypatch):
         assert body2["mode"] == "skipped"
         assert len(sent_calls) == 1
 
+        # With force=true: should resend even when WELCOME_EMAIL_ON_EVERY_LOGIN is unset
+        res_force = client.post("/api/users/me/welcome?force=true", headers=headers)
+        assert res_force.status_code == 200
+        body_force = res_force.json()
+        assert body_force["sent"] is True
+        assert body_force["already_sent"] is True
+        assert len(sent_calls) == 2
+
         # With WELCOME_EMAIL_ON_EVERY_LOGIN=true: should send again
         monkeypatch.setenv("WELCOME_EMAIL_ON_EVERY_LOGIN", "true")
         res3 = client.post("/api/users/me/welcome", headers=headers)
@@ -271,7 +279,7 @@ def test_welcome_email_sent_once_and_skipped_on_repeat(client, monkeypatch):
         body3 = res3.json()
         assert body3["sent"] is True
         assert body3["already_sent"] is True
-        assert len(sent_calls) == 2
+        assert len(sent_calls) == 3
     finally:
         with SessionLocal() as db:
             db.query(User).filter(User.email == unique_email).delete()
