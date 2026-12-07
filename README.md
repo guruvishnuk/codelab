@@ -131,6 +131,22 @@ flowchart TD
 
 ---
 
+## 🗺️ Roadmap (Coming Soon)
+
+### Upcoming Curriculum Tracks
+- **File I/O & Exceptions** — Reading/writing files, `with` context managers, `try/except/finally`
+- **Object-Oriented Programming (OOP)** — Classes, `__init__`, inheritance, dunder methods
+- **Recursion & Algorithms** — Base cases, memoization, binary search, sorting
+- **Modules, Packages & APIs** — `json`, `datetime`, `requests`, virtual environments
+
+### Upcoming Platform Features
+- **Weekly Progress & Streak Reminder Emails** — Opt-in weekly digest of XP, solved count, and streak
+- **Global Leaderboard** — Rank learners by XP, solved exercises, and active streaks
+- **Socratic AI Mentor Hints** — 3-stage progressive hints (*Concept → Logic → Code Skeleton*)
+- **Multi-Language Support** — Expanding beyond Python to JavaScript / TypeScript
+
+---
+
 ## 📡 API Endpoints Reference
 
 | Method | Endpoint | Description | Auth Required |
