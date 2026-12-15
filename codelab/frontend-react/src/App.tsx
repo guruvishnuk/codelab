@@ -1,4 +1,9 @@
 import { Link, Route, Routes } from "react-router-dom";
+import HomePage from "@/pages/HomePage";
+import TopicPage from "@/pages/TopicPage";
+import ExercisePage from "@/pages/ExercisePage";
+import SearchPage from "@/pages/SearchPage";
+import AboutPage from "@/pages/AboutPage";
 
 function PlaceholderPage({ title, description }: { title: string; description: string }) {
   return (
@@ -36,43 +41,23 @@ export default function App() {
 
       <main className="mx-auto max-w-6xl px-6 py-10">
         <Routes>
-          <Route
-            path="/"
-            element={
-              <PlaceholderPage
-                title="CodeLab (React + Vite)"
-                description="PR #1 scaffold ready. Pages and components will be migrated here in PR #2."
-              />
-            }
-          />
-          <Route
-            path="/topics/:slug"
-            element={<PlaceholderPage title="Topic View" description="Curriculum notes & exercises." />}
-          />
-          <Route
-            path="/exercises/:id"
-            element={<PlaceholderPage title="Playground" description="Interactive CodeMirror editor & test runner." />}
-          />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/topics/:slug" element={<TopicPage />} />
+          <Route path="/exercises/:id" element={<ExercisePage />} />
           <Route
             path="/profile"
-            element={<PlaceholderPage title="Learner Profile" description="XP, streaks, badges & recent solves." />}
+            element={<PlaceholderPage title="Learner Profile" description="XP, streaks, badges & recent solves (coming in PR #3)." />}
           />
-          <Route
-            path="/search"
-            element={<PlaceholderPage title="Search" description="Search topics and exercises." />}
-          />
+          <Route path="/search" element={<SearchPage />} />
           <Route
             path="/admin"
-            element={<PlaceholderPage title="Admin Portal" description="Manage curriculum topics & exercises." />}
+            element={<PlaceholderPage title="Admin Portal" description="Manage curriculum topics & exercises (coming in PR #3)." />}
           />
           <Route
             path="/login"
-            element={<PlaceholderPage title="Sign In" description="OAuth login." />}
+            element={<PlaceholderPage title="Sign In" description="OAuth login (coming in PR #3)." />}
           />
-          <Route
-            path="/about"
-            element={<PlaceholderPage title="About CodeLab" description="Interactive Python learning platform." />}
-          />
+          <Route path="/about" element={<AboutPage />} />
           <Route
             path="*"
             element={<PlaceholderPage title="404 — Page Not Found" description="The requested route does not exist." />}
