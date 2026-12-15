@@ -56,3 +56,6 @@ jobs:
     - name: Typecheck
       working-directory: codelab/frontend
       run: npm run typecheck
+    - name: Build
+      working-directory: codelab/frontend
+      run: npm run build
