@@ -478,6 +478,64 @@ def get_topics_data() -> list[dict]:
                 },
             ],
         },
+        {
+            "slug": "file-io-and-exceptions",
+            "title": "File I/O & Exceptions",
+            "position": 7,
+            "summary": "Safe error handling with try/except and working with files using with-blocks.",
+            "notes_md": """
+## Handling Exceptions with try / except
+
+Exceptions prevent your program from crashing when unexpected input or errors occur:
+
+```python
+try:
+    x = int(input())
+    print(10 // x)
+except ValueError:
+    print("Invalid number")
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+```
+
+## Working with Files (`with open(...)`)
+
+Always use a `with` context manager so files are closed automatically:
+
+```python
+with open("notes.txt", "w") as f:
+    f.write("Hello, CodeLab!\\n")
+
+with open("notes.txt", "r") as f:
+    content = f.read()
+    print(content.strip())
+```
+""",
+            "exercises": [
+                {
+                    "title": "Safe Integer Division",
+                    "difficulty": "easy",
+                    "position": 1,
+                    "prompt_md": "Read two integers `a` and `b` from separate lines. Print `a // b`. If `b` is `0`, catch `ZeroDivisionError` and print `Cannot divide by zero`.",
+                    "starter_code": "a = int(input())\nb = int(input())\n# Use try / except ZeroDivisionError\n",
+                    "test_cases": [
+                        {"input": "10\n2\n", "expected": "5"},
+                        {"input": "7\n0\n", "expected": "Cannot divide by zero"},
+                    ],
+                },
+                {
+                    "title": "Safe Integer Parser",
+                    "difficulty": "easy",
+                    "position": 2,
+                    "prompt_md": "Read a line of text. Try converting it to an integer and print `Valid: <num>`. If conversion fails, catch `ValueError` and print `Invalid integer`.",
+                    "starter_code": "raw = input()\n# Use try / except ValueError\n",
+                    "test_cases": [
+                        {"input": "42\n", "expected": "Valid: 42"},
+                        {"input": "abc\n", "expected": "Invalid integer"},
+                    ],
+                },
+            ],
+        },
     ]
 
 def seed(db: Session) -> None:

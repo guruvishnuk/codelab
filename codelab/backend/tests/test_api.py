@@ -40,7 +40,7 @@ def test_list_topics_has_all_six_topics(client):
     res = client.get("/api/topics")
     assert res.status_code == 200
     topics = res.json()
-    assert len(topics) == 6
+    assert len(topics) == 7
     expected_slugs = [
         "python-basics",
         "control-flow",
@@ -48,6 +48,7 @@ def test_list_topics_has_all_six_topics(client):
         "functions-and-scope",
         "lists-and-tuples",
         "dictionaries-and-sets",
+        "file-io-and-exceptions",
     ]
     actual_slugs = [t["slug"] for t in topics]
     assert actual_slugs == expected_slugs

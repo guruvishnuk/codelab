@@ -9,6 +9,7 @@ const FALLBACK_TOPICS: TopicSummary[] = [
   { slug: "functions-and-scope", title: "Functions & Scope", summary: "def, return values, default parameters, local vs global scope." },
   { slug: "lists-and-tuples", title: "Lists & Tuples", summary: "Arrays, mutations, list comprehensions, tuple unpacking." },
   { slug: "dictionaries-and-sets", title: "Dictionaries & Sets", summary: "Key-value hash maps, set operations, lookup efficiency." },
+  { slug: "file-io-and-exceptions", title: "File I/O & Exceptions", summary: "Safe error handling with try/except and working with files." },
 ];
 
 export default function HomePage() {
